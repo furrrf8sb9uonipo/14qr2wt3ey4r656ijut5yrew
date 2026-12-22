@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discord Nitro — New Experience</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=gg+sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #232428;
+  --panel: #2b2d31;
+  --card: #313338;
+  --muted: #b5bac1;
+  --white: #f2f3f5;
+  --blue: #5865f2;
+  --purple: #8b5cf6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: "gg sans", "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+.topbar {
+  height: 64px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1e1f22;
+  border-bottom: 1px solid #3b3d43;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.5px;
+}
+
+.brand svg { width: 34px; height: 27px; }
+
+.nav {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  color: #dbdee1;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav a:hover { text-decoration: underline; }
+
+.login {
+  background: #fff;
+  color: #232428;
+  border-radius: 22px;
+  padding: 10px 17px;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 85px 20px 70px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 100%, #5865f255, transparent 55%),
+    radial-gradient(ellipse at 15% 10%, #8b5cf622, transparent 40%),
+    #232428;
+}
+
+.hero:before, .hero:after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border: 1px solid #ffffff0d;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero:before { left: -100px; top: 20px; }
+.hero:after { right: -100px; bottom: -100px; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c7caff;
+  background: #5865f222;
+  border: 1px solid #5865f255;
+  border-radius: 30px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+}
+
+.eyebrow svg { width: 15px; height: 15px; }
+
+h1 {
+  margin: 24px auto 15px;
+  font-size: clamp(42px, 7vw, 76px);
+  letter-spacing: -3px;
+  line-height: 1.03;
+  font-weight: 800;
+}
+
+.gradient {
+  background: linear-gradient(90deg, #a5aaff, #d6a5ff, #8b9cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  max-width: 610px;
+  margin: 0 auto;
+  color: #b5bac1;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 23px;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.btn svg { width: 19px; height: 19px; }
+
+.primary {
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 8px 25px #5865f244;
+}
+
+.primary:hover {
+  background: #4752c4;
+  transform: translateY(-2px);
+}
+
+.secondary {
+  background: #3f4147;
+  color: white;
+}
+
+.secondary:hover { background: #4a4d55; }
+
+.section {
+  max-width: 1050px;
+  margin: auto;
+  padding: 35px 24px 80px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  font-size: 30px;
+  margin: 0 0 9px;
+  letter-spacing: -1px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 15px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid #41434a;
+  border-radius: 12px;
+  padding: 27px;
+  overflow: hidden;
+  transition: .2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #6872ed;
+}
+
+.card.featured {
+  background:
+    radial-gradient(ellipse at 100% 0%, #5865f233, transparent 55%),
+    var(--card);
+  border-color: #5865f277;
+}
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #5865f222;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  color: #aab0ff;
+}
+
+.card-icon svg { width: 27px; height: 27px; }
+
+.card h3 {
+  font-size: 23px;
+  margin: 0 0 9px;
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 14px;
+  margin: 0 0 20px;
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #dbdee1;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.features svg {
+  color: #8b91ff;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #23a55a;
+  background: #23a55a18;
+  border: 1px solid #23a55a33;
+  padding: 7px 11px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #23a55a;
+  box-shadow: 0 0 9px #23a55a;
+}
+
+.download-area {
+  text-align: center;
+  margin-top: 30px;
+  padding: 30px 20px;
+  background: #2b2d31;
+  border: 1px solid #41434a;
+  border-radius: 12px;
+}
+
+.download-area h3 { margin: 0 0 9px; font-size: 21px; }
+.download-area p { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+
+.footer {
+  border-top: 1px solid #3b3d43;
+  background: #1e1f22;
+  padding: 25px 20px;
+  text-align: center;
+  color: #949ba4;
+  font-size: 12px;
+}
+
+.footer strong {
+  display: block;
+  color: #c7caff;
+  margin-bottom: 7px;
+  letter-spacing: .4px;
+}
+
+@media(max-width: 700px) {
+  .nav { display: none; }
+  .topbar { padding: 0 20px; }
+  .hero { padding: 65px 20px 55px; }
+  .cards { grid-template-columns: 1fr; }
+  h1 { letter-spacing: -2px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 40 30" fill="none" aria-hidden="true">
+      <path d="M7 5C15 1 25 1 33 5C37 11 39 18 39 24C34 28 30 29 26 30L23 25C25 24 27 23 29 21C23 24 17 24 11 21C13 23 15 24 17 25L14 30C10 29 6 28 1 24C1 18 3 11 7 5Z" fill="#5865F2"/>
+      <path d="M13 16C13 18 14.5 19.5 16.5 19.5C18.5 19.5 20 18 20 16C20 14 18.5 12.5 16.5 12.5C14.5 12.5 13 14 13 16ZM23 16C23 18 24.5 19.5 26.5 19.5C28.5 19.5 30 18 30 16C30 14 28.5 12.5 26.5 12.5C24.5 12.5 23 14 23 16Z" fill="white"/>
+    </svg>
+    Discord
+  </div>
+  <nav class="nav">
+    <a href="#features">Features</a>
+    <a href="#nitro">Nitro</a>
+    <a href="#update">Update</a>
+  </nav>
+  <a class="login" href="#update">Explore</a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="eyebrow">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>
+    </svg>
+    A NEW NITRO EXPERIENCE
+  </div>
+
+  <h1>More fun.<br><span class="gradient">More you.</span></h1>
+  <p class="subtitle">
+    We're testing a new Discord Nitro experience.
+    Discover enhanced features, more customization,
+    and a better way to express yourself.
+  </p>
+
+  <div class="actions">
+    <a class="btn primary" href="#update">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>
+      </svg>
+      Download Test Build
+    </a>
+    <a class="btn secondary" href="#features">Explore Features</a>
+  </div>
+</section>
+
+<section class="section" id="nitro">
+  <div class="section-heading">
+    <h2>Unlock more with Nitro</h2>
+    <p>Explore the features included in the new experience.</p>
+  </div>
+
+  <div class="cards" id="features">
+    <article class="card featured">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 2l2.4 6.1L21 10.5l-6.6 2.4L12 19l-2.4-6.1L3 10.5l6.6-2.4L12 2Z"/>
+          <path d="m19 16 1.2 2.8L23 20l-2.8 1.2L19 24l-1.2-2.8L15 20l2.8-1.2L19 16Z"/>
+        </svg>
+      </div>
+      <h3>Express yourself</h3>
+      <p>Make your profile stand out with more ways to customize your Discord identity.</p>
+      <ul class="features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Custom profile effects</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Animated avatars</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Personalized themes</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="4" width="18" height="16" rx="3"/>
+          <path d="M8 9h8M8 13h5M8 16h3"/>
+        </svg>
+      </div>
+      <h3>More possibilities</h3>
+      <p>Enjoy an enhanced experience designed to make every conversation feel better.</p>
+      <ul class="features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Larger file sharing</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> HD streaming</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Custom emoji support</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="download-area" id="update">
+    <h3>Try the new experience</h3>
+    <p>Get the test build and explore the updated interface.</p>
+    <a class="btn primary" href="https://waifuvault.moe/f/11a45afe-52ca-4bfc-97af-13f2f3d3b3f0/Discord%20Beta.zip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>
+      </svg>
+      Download Discord Update
+    </a>
+    <div><span class="status"><span class="dot"></span> Windows x64 only</span></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <strong>Discord Offical Test Update</strong>
+  
+</footer>
+
+</body>
+</html>
